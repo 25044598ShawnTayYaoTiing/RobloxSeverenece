@@ -1,0 +1,10 @@
+{
+  "files.associations": {
+    "*.luau": "luau"
+  },
+  "luau-lsp.platform.type": "roblox",
+  "luau-lsp.sourcemap.enabled": true,
+  "luau-lsp.sourcemap.autogenerate": true,
+  "luau-lsp.sourcemap.rojoProjectFile": "default.project.json",
+  "luau-lsp.require.mode": "relativeToFile"
+}

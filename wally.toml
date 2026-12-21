@@ -1,0 +1,11 @@
+[package]
+name = "codex/roblox-starter"
+description = "A local Roblox Studio starter project"
+version = "0.1.0"
+license = "MIT"
+authors = ["Codex"]
+realm = "shared"
+registry = "https://github.com/upliftgames/wally-index"
+private = true
+
+[dependencies]

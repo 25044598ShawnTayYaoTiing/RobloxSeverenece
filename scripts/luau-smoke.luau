@@ -1,0 +1,1 @@
+print("Luau CLI runtime OK: " .. _VERSION)

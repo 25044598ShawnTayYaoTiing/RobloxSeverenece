@@ -1,0 +1,79 @@
+local root=workspace:FindFirstChild("AFTERSHIFT")
+if not root then
+ root=Instance.new("Model")
+ root.Name="AFTERSHIFT"
+ root:SetAttribute("Annex",6)
+ root.Parent=workspace
+end
+assert(root:GetAttribute("Annex")==6)
+for name,rows in pairs(data) do
+ if not gameplay and (name:match("^Gate ") or rows[1][3]>100 or name:match("^Staff marker") or name:match("^Shot marker")) then continue end
+ local model=Instance.new("Model")
+ model.Name=name
+ for _,a in ipairs(rows) do
+ local x,y,z,w,h,d,c,m,s,r=table.unpack(a)
+ local p=Instance.new("Part")
+ p.Anchored=true
+ p.Size=Vector3.new(w,h,d)
+ p.CFrame=CFrame.new(x,y+1.1,z)*CFrame.Angles(0,math.rad(r),0)
+ p.Color=Color3.fromHex(c)
+ if m=="Door" then
+ p.Material=Enum.Material.Metal
+ elseif m=="Cylinder" then
+ p.Shape=Enum.PartType.Cylinder
+ p.Size=Vector3.new(h,w,d)
+ p.CFrame*=CFrame.Angles(0,0,math.pi/2)
+ elseif m=="Light" then
+ p.Material=Enum.Material.Neon
+ local l=Instance.new("PointLight")
+ l.Brightness=.86
+ l.Color=p.Color
+ l.Range=19
+ l.Parent=p
+ else p.Material=Enum.Material[m] end
+ p.Name=m
+ p.CanCollide=h>.3 and w>.28 and d>.2 or y==0 or y==-24
+ local binding=a[11]
+ if binding then
+ local kind,attributes=binding[1],binding[2]
+ p:AddTag("Aftershift"..kind)
+ for key,value in pairs(attributes) do
+ if type(value)=="table" then value=Vector3.new(table.unpack(value)) end
+ p:SetAttribute(key,value)
+ end
+ if kind=="PatrolNode" or kind=="NpcSpawn" or kind=="CinematicCamera" then p.Transparency=1 p.CanCollide=false p.CanQuery=false end
+ end
+ p.CanTouch=false
+ if s~="" then
+ local gui=Instance.new("SurfaceGui")
+ gui.Face=Enum.NormalId.Back
+ gui.CanvasSize=Vector2.new(w*80,h*80)
+ gui.LightInfluence=.18
+ gui.MaxDistance=math.clamp(w*6,14,65)
+ gui.Parent=p
+ local label=Instance.new("TextLabel")
+ label.Size=UDim2.fromScale(.91,.76)
+ label.Position=UDim2.fromScale(.045,.12)
+ label.BackgroundTransparency=1
+ label.Font=Enum.Font.Code
+ label.TextScaled=true
+ label.TextColor3=Color3.fromHex(c=="E6E1CE" and "182831" or c=="103A39" and "87FFE3" or "FFE1A0")
+ label.Text=s
+ label.Parent=gui
+ local ride=s=="07   DOWN" or s=="06   UP"
+ if ride or s=="CALL" or (s:sub(1,1)==">" and not (binding and gameplay)) or s:sub(1,1)=="+" then
+ p.Name=s=="CALL" and "Lift" or ride and "Travel" or "Reader"
+ local prompt=Instance.new("ProximityPrompt")
+ prompt.MaxActivationDistance=6
+ prompt.RequiresLineOfSight=false
+ prompt.ActionText=s=="CALL" and "Call lift" or ride and "Ride to "..s:sub(1,2) or "Read log"
+ prompt.HoldDuration=.3
+ prompt.Parent=p
+ end
+ end
+ p.Parent=model
+ end
+ model.Parent=root
+end
+return #root:GetDescendants()
+

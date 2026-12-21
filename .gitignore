@@ -1,0 +1,8 @@
+/.local/
+/Packages/
+/node_modules/
+/target/
+*.log
+*.rbxl.lock
+*.rbxlx.lock
+__pycache__/
